@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국가 지원 IT 교육 안내</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root {
+    --navy: #1a2e4a;
+    --blue: #2563a8;
+    --sky: #e8f2ff;
+    --gold: #c8860a;
+    --gold-light: #fff8e8;
+    --green: #1a6b3c;
+    --green-light: #e8f7ee;
+    --red: #b52020;
+    --gray: #555;
+    --line: #d0dcea;
+    --bg: #f7f9fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: #222;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--navy);
+    color: #fff;
+    padding: 52px 48px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    right: 40px; bottom: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .cover-sub {
+    font-size: 20px;
+    color: #aec8e8;
+    margin-bottom: 32px;
+  }
+
+  /* poster box */
+  .poster-box {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 30px 34px;
+  }
+  .poster-tagline {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-bottom: 22px;
+  }
+  .poster-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .poster-item .icon {
+    font-size: 20px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .poster-item strong { color: #fff; display: block; }
+  .poster-item span { color: #aec8e8; font-size: 14px; }
+  .poster-checks {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 20px;
+  }
+  .check-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .poster-contact {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue);
+    border-radius: 10px;
+    padding: 14px;
+    letter-spacing: 0.02em;
+  }
+  .poster-contact span { color: #aec8e8; font-size: 14px; font-weight: 400; margin-right: 8px; }
+
+  /* ── BODY ── */
+  .body-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 44px 32px 60px;
+  }
+
+  /* section header */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 44px 0 18px;
+  }
+  .sec-num {
+    background: var(--navy);
+    color: #fff;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  /* cards */
+  .card {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 16px;
+  }
+  .card-blue { border-left: 5px solid var(--blue); background: var(--sky); }
+  .card-gold { border-left: 5px solid var(--gold); background: var(--gold-light); }
+  .card-green { border-left: 5px solid var(--green); background: var(--green-light); }
+
+  .who-list { list-style: none; }
+  .who-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 19px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .who-list li:last-child { border-bottom: none; }
+  .who-list li::before { content: '✔'; color: var(--blue); font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+
+  .req-note {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--sky);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+  }
+  thead th {
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 18px;
+    text-align: left;
+    font-weight: 700;
+  }
+  tbody tr:nth-child(even) { background: var(--sky); }
+  tbody td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .warn-box {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff3f3;
+    border: 1.5px solid #f0b0b0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 17px;
+    color: var(--red);
+  }
+  .warn-box .w-icon { font-size: 20px; flex-shrink: 0; }
+
+  /* cost box */
+  .cost-big {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .cost-desc { font-size: 17px; color: var(--gray); line-height: 1.6; }
+
+  /* schedule */
+  .schedule-row {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .schedule-row:last-child { border-bottom: none; }
+  .sched-time {
+    width: 140px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+    padding: 14px 0;
+  }
+  .sched-content {
+    font-size: 18px;
+    padding: 14px 0;
+    color: #333;
+  }
+
+  /* phase blocks */
+  .phase {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .phase-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .phase-list { list-style: none; }
+  .phase-list li {
+    font-size: 18px;
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .phase-list li::before {
+    content: '·';
+    position: absolute; left: 0;
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  /* attendance rule cards */
+  .att-rule {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .att-rule-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 20px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .att-rule-body {
+    padding: 18px 20px;
+  }
+  .att-rule-body p { font-size: 18px; line-height: 1.65; margin-bottom: 10px; }
+  .att-rule-body p:last-child { margin-bottom: 0; }
+
+  .example-box {
+    background: #f5f7fa;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 17px;
+    color: #444;
+    line-height: 1.65;
+  }
+  .example-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  /* big number */
+  .att-highlight {
+    text-align: center;
+    padding: 22px;
+    background: var(--sky);
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .att-highlight .big { font-size: 46px; font-weight: 900; color: var(--navy); line-height: 1; }
+  .att-highlight .sub { font-size: 18px; color: var(--gray); margin-top: 6px; }
+
+  /* incentive */
+  .incentive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .inc-card {
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .inc-card .amt {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .inc-card .cond {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* courses */
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .course-card {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .course-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .course-desc { font-size: 16px; color: var(--gray); line-height: 1.5; }
+  .course-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* contact footer */
+  .contact-footer {
+    background: var(--navy);
+    color: #fff;
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .contact-footer h3 { font-size: 22px; margin-bottom: 18px; }
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .contact-item { font-size: 18px; }
+  .contact-item .label { color: #8aaed0; font-size: 14px; margin-bottom: 4px; }
+  .contact-item .value { font-weight: 700; }
+
+  /* divider */
+  hr { border: none; border-top: 2px solid var(--line); margin: 32px 0; }
+
+  @media print {
+    body { background: #fff; font-size: 16px; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card-blue, .card-gold, .card-green { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .att-rule-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sec-header, .card, .att-rule, .phase, .course-card, .inc-card,
+    .incentive-grid, .course-grid, .att-highlight, .warn-box, .req-note {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .cover { break-after: page; page-break-after: always; }
+    .contact-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="cover-badge">국가 지원 공식 교육과정</div>
+  <h1>나이는 숫자일 뿐,<br>배우고자 하는 의지가 전부입니다.</h1>
+  <p class="cover-sub">집에서 배우는 첨단 기술 · 국민내일배움카드 수강료 지원</p>
+
+  <div class="poster-box">
+    <p class="poster-tagline">🏠 집에서, 아침에, PC로 — 나라가 지원하는 IT 교육</p>
+
+    <div class="poster-grid">
+      <div class="poster-item">
+        <span class="icon">💰</span>
+        <div>
+          <strong>수강료 최대 60만원</strong>
+          <span>조건 충족 시 무료<br>(국민취업지원제도 1유형 등)</span>
+        </div>
+      </div>
+      <div class="poster-item">
+        <span class="icon">💳</span>
+        <div>
+          <strong>매월 훈련비 약 30만원</strong>
+          <span>계좌 지급 (출석률 80% 이상 시)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-checks">
+      <span class="check-tag">✅ 미취업자</span>
+      <span class="check-tag">✅ 재직자</span>
+      <span class="check-tag">✅ 자영업자</span>
+      <span class="check-tag">✅ 만 74세까지</span>
+      <span class="check-tag">✅ IT 경력 무관</span>
+    </div>
+
+    <div class="poster-contact">
+      <span>문의 전화</span>02-846-6579 &nbsp;|&nbsp; 010-5332-6579
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BODY ═══════════ -->
+<div class="body-wrap">
+
+  <!-- 1. 이런 분께 -->
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div class="sec-title">이런 분께 권합니다</div>
+  </div>
+  <div class="card">
+    <ul class="who-list">
+      <li>퇴직 후 새로운 기술을 배워보고 싶으신 분</li>
+      <li>매일 뉴스에 나오는 AI·정보기술을 직접 체험하며 배우고 싶은 분</li>
+      <li>재취업이나 프리랜서 활동을 준비 중인 분</li>
+      <li>자영업 운영에 디지털 역량을 더하고 싶은 분</li>
+    </ul>
+    <div class="req-note">
+      💡 PC(또는 노트북)가 있고 인터넷 검색을 자유롭게 하실 수 있다면 충분합니다.<br>
+      정보기술 전공 지식은 전혀 필요 없습니다.
+    </div>
+  </div>
+
+  <!-- 2. 신청 대상 -->
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div class="sec-title">신청 가능 대상</div>
+  </div>
+  <div class="card" style="padding:0; overflow:hidden;">
+    <table>
+      <thead>
+        <tr><th>구분</th><th>조건</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>미취업자</strong></td><td>만 74세 이하</td></tr>
+        <tr><td><strong>재직자</strong></td><td>직종·소득 무관 (일반 기업 재직자 가능)</td></tr>
+        <tr><td><strong>자영업자</strong></td><td>사업 기간 1년 이상 + 연 매출 4억 원 미만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn-box">
+    <span class="w-icon">⚠️</span>
+    <span>현직 공무원·사립학교 교직원, 만 75세 이상은 신청이 어렵습니다.<br>
+    불확실하신 경우 담당자에게 먼저 확인해 주세요. 함께 도와드리겠습니다.</span>
+  </div>
+
+  <!-- 3. 수강료 -->
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div class="sec-title">수강료는 얼마인가요?</div>
+  </div>
+  <div class="card card-gold">
+    <p class="cost-big">국민내일배움카드 발급 시 → 수강료 지원</p>
+    <p class="cost-desc">
+      카드를 처음 발급받으시거나 방법을 모르셔도 걱정 마세요.<br>
+      <strong>담당자가 처음부터 끝까지 함께 도와드립니다.</strong><br><br>
+      조건에 따라 수강료가 전액 무료가 될 수 있습니다.<br>
+      (국민취업지원제도 1유형, 배려대상자 등 — 거주지 관할 고용센터 문의)
+    </p>
+  </div>
+
+  <!-- 4. 교육 구성 -->
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div class="sec-title">교육은 어떻게 진행되나요?</div>
+  </div>
+  <div class="card card-blue" style="margin-bottom:14px;">
+    <p style="font-size:20px; font-weight:800; color:var(--navy); margin-bottom:4px;">전체 기간: 약 6개월 (온라인)</p>
+    <p style="font-size:18px; color:#444;">학원에 가실 필요 없습니다. 집에서 PC로 참여하시면 됩니다.</p>
+  </div>
+
+  <div class="phase" style="background:var(--sky); border:1.5px solid #b8d4f0;">
+    <p class="phase-title" style="color:var(--blue);">📖 첫 1개월 — 집중 이론 교육</p>
+    <ul class="phase-list">
+      <li>평일 매일 온라인으로 참여하는 기간입니다.</li>
+      <li>이 시기가 가장 중요합니다. 규칙적인 참여가 필요합니다.</li>
+      <li>강사님께 질문하시면 적극적으로 도와드립니다.</li>
+    </ul>
+  </div>
+  <div class="phase" style="background:var(--green-light); border:1.5px solid #a8d8bc;">
+    <p class="phase-title" style="color:var(--green);">🌱 나머지 5개월 — 자기주도 학습</p>
+    <ul class="phase-list">
+      <li>스스로 공부하고 팀원들과 함께 프로젝트를 진행하는 기간입니다.</li>
+      <li>매일 "오늘 무엇을 했는지" 간단히 기록합니다.</li>
+      <li>막히는 게 있으면 강사님께 언제든 여쭤보실 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <p style="font-size:19px; font-weight:700; color:var(--navy); margin-bottom:14px;">🕘 하루 일정</p>
+    <div class="schedule-row">
+      <div class="sched-time">오전 9시</div>
+      <div class="sched-content">수업 시작</div>
+    </div>
+    <div class="schedule-row">
+      <div class="sched-time">매 시간</div>
+      <div class="sched-content">50분 수업 + 10분 휴식 반복<br><span style="font-size:16px;color:var(--gray);">💡 화장실, 가벼운 스트레칭은 이 10분을 활용하세요</span></div>
+    </div>
+    <div class="schedule-row">
+      <div class="sched-time">낮 12~1시</div>
+      <div class="sched-content">점심시간</div>
+    </div>
+    <div class="schedule-row" style="border-bottom:none;">
+      <div class="sched-time">오후 6시</div>
+      <div class="sched-content">수업 종료</div>
+    </div>
+  </div>
+
+  <!-- 5. 출석 -->
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div class="sec-title">출석은 얼마나 해야 하나요?</div>
+  </div>
+
+  <div class="att-highlight">
+    <div class="big">월 80% 이상</div>
+    <div class="sub">평일 20일인 달 기준 → 16일 이상 출석</div>
+  </div>
+
+  <div class="card card-blue" style="margin-bottom:20px; font-size:19px; font-weight:700; color:var(--navy);">
+    "하루도 빠지면 안 되나요?" → <span style="color:var(--blue);">아닙니다.</span> 아래 4가지 제도를 꼭 읽어보세요.
+  </div>
+
+  <!-- 4가지 제도 -->
+  <div class="att-rule">
+    <div class="att-rule-head">① 월 1일 개인 휴가</div>
+    <div class="att-rule-body">
+      <p>매달 시작될 때 <strong>휴가 1일이 자동으로</strong> 생깁니다.</p>
+      <p>그 달에 바로 쓰지 않아도 됩니다. 나중에 모아서 한 번에 사용할 수도 있습니다.</p>
+      <p style="color:var(--blue); font-weight:700;">6개월 동안 총 6~7일의 휴가가 생깁니다.</p>
+    </div>
+  </div>
+
+  <div class="att-rule">
+    <div class="att-rule-head">② 병원 방문 출석 인정</div>
+    <div class="att-rule-body">
+      <p>전체 교육 기간의 <strong>최대 10%까지</strong> 병원 관련 결석을 출석으로 인정받을 수 있습니다.</p>
+      <p>진료확인서 또는 <strong>질병 코드가 적힌 처방전</strong>을 제출하시면 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="att-rule">
+    <div class="att-rule-head">③ 조퇴·외출·지각 3회 = 결석 1회</div>
+    <div class="att-rule-body">
+      <p>딱 하루를 채우지 못해도, <strong>3번까지는 결석 1번</strong>으로 처리됩니다.</p>
+
+      <div class="example-box">
+        <div class="example-label">조퇴 예시</div>
+        오전 수업 참여 후 오후 2시부터 외부 일정이 있는 경우<br>
+        → 오후 2시에 조퇴 처리 <strong>(결석이 아닙니다)</strong>
+      </div>
+      <div class="example-box">
+        <div class="example-label">외출 예시</div>
+        점심 약속이 있어 12시에 나갔다가 1시 정각에 복귀 → 정상 출석<br>
+        1시 30분에 복귀 → 외출 처리 <strong>(결석이 아닙니다)</strong>
+      </div>
+      <div class="example-box">
+        <div class="example-label">지각 예시</div>
+        9시 시작에 10시에 접속 → 지각 처리<br>
+        단, <strong>오후 3시까지는 참여</strong>해야 출석으로 인정됩니다
+      </div>
+    </div>
+  </div>
+
+  <div class="att-rule">
+    <div class="att-rule-head">④ 공휴일 및 경조사 휴가</div>
+    <div class="att-rule-body">
+      <p>임시 공휴일, 교육기관 자체 휴일은 출석에 영향을 주지 않습니다.</p>
+      <p>가족 경조사 등 인정되는 휴가도 있습니다. (상세 안내 별도 제공)</p>
+    </div>
+  </div>
+
+  <!-- 자영업자 예시 -->
+  <div class="card card-gold" style="margin-top:6px;">
+    <p style="font-size:18px; font-weight:800; color:var(--gold); margin-bottom:10px;">💡 자영업자·개인 용무가 있는 분을 위한 예시</p>
+    <p style="font-size:17px; line-height:1.7; color:#444;">
+      평일 20일 기준, 16일 이상 출석이 필요할 때:<br>
+      조퇴·외출·지각을 <strong>최대 12일까지 활용</strong>하면 → 실질 결석 4일로 처리<br>
+      <span style="font-size:15px; color:var(--gray);">(단, 하루 최소 4시간 참여 필요 / 구체적인 처리 방법은 과정 시작 후 담당자 안내)</span><br><br>
+      여기에 월 1일 휴가까지 더하면 → <strong>사실상 매우 유연하게 운영 가능</strong>
+    </p>
+  </div>
+
+  <!-- 6. 교육기관 지원 -->
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div class="sec-title">교육기관의 지원</div>
+  </div>
+  <div class="card card-green">
+    <ul class="phase-list">
+      <li style="margin-bottom:8px;">어렵거나 막히는 부분은 강사님께 요청하시면 <strong>적극 도와드립니다.</strong></li>
+      <li style="margin-bottom:8px;">하고자 하는 의지가 있는 분이라면, <strong>교육기관이 함께합니다.</strong></li>
+
+    </ul>
+  </div>
+
+  <!-- 7. 취업·창업 -->
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div class="sec-title">취업·창업 지원도 있습니다</div>
+  </div>
+  <div class="incentive-grid" style="margin-bottom:14px;">
+    <div class="inc-card" style="background:var(--sky); border:1.5px solid #b8d4f0;">
+      <div class="amt" style="color:var(--blue);">50만원</div>
+      <div class="cond" style="color:#444;">취업 후 <strong>6개월</strong> 근무 시</div>
+    </div>
+    <div class="inc-card" style="background:var(--green-light); border:1.5px solid #a8d8bc;">
+      <div class="amt" style="color:var(--green);">+100만원</div>
+      <div class="cond" style="color:#444;">이후 <strong>6개월</strong> 추가 근무 시</div>
+    </div>
+  </div>
+  <div class="card card-gold">
+    <p style="font-size:22px; font-weight:900; color:var(--gold);">최대 150만원 취업성공수당</p>
+    <p style="font-size:16px; color:var(--gray); margin-top:6px;">조건에 따라 지급 (거주지 관할 고용센터 문의) | 창업 지원 연계도 가능</p>
+  </div>
+
+  <!-- 8. 과정 -->
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div class="sec-title">현재 모집 중인 과정</div>
+  </div>
+  <div class="course-grid">
+    <div class="course-card">
+      <div class="course-name">생성형 AI</div>
+      <div class="course-desc">AI 기술의 원리와 활용. 처음 시작하기 가장 좋은 과정</div>
+    </div>
+    <div class="course-card">
+      <div class="course-name">프로덕트 디자인</div>
+      <div class="course-desc">디지털 제품의 기획·디자인</div>
+    </div>
+    <div class="course-card" style="grid-column: 1 / -1;">
+      <div class="course-name">클라우드 네이티브</div>
+      <div class="course-desc">클라우드 기반 서비스 운영 기술</div>
+    </div>
+  </div>
+  <div class="card card-blue" style="margin-top:14px; font-size:18px;">
+    📌 어떤 과정이 맞을지 모르겠다면 <strong>담당자와 먼저 상담하세요.</strong>
+  </div>
+
+</div><!-- /body-wrap -->
+
+<!-- FOOTER -->
+<div class="contact-footer">
+  <h3>상세 정보 및 문의</h3>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="label">홈페이지</div>
+      <div class="value">ktcloud-techup.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">모집 기간</div>
+      <div class="value">~ 2026년 6월 10일</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">담당자 연락처</div>
+      <div class="value">02-846-6579 &nbsp;|&nbsp; 010-5332-6579</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
